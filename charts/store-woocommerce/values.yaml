@@ -1,0 +1,28 @@
+replicaCount: 1
+
+image:
+  repository: wordpress
+  tag: latest
+  pullPolicy: IfNotPresent
+
+db:
+  image: mariadb:10.6
+  password: urumipassword
+  user: urumi
+  name: woocommerce
+
+ingress:
+  enabled: true
+  className: nginx
+  host: store.localtest.me
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+persistence:
+  size: 1Gi
