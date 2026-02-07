@@ -4,6 +4,7 @@ import './App.css';
 function App() {
   const [stores, setStores] = useState([]);
   const [newStoreName, setNewStoreName] = useState('');
+  const [storeType, setStoreType] = useState('WooCommerce');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
@@ -33,7 +34,7 @@ function App() {
       const res = await fetch('http://localhost:4000/api/stores', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: newStoreName, type: 'WooCommerce' }),
+        body: JSON.stringify({ name: newStoreName, type: storeType }),
       });
       if (!res.ok) throw new Error('Failed');
       setNewStoreName('');
@@ -68,6 +69,14 @@ function App() {
             value={newStoreName}
             onChange={(e) => setNewStoreName(e.target.value)}
           />
+          <select
+            value={storeType}
+            onChange={(e) => setStoreType(e.target.value)}
+            style={{ padding: '10px', borderRadius: '8px', marginRight: '10px', background: '#334155', color: 'white', border: 'none' }}
+          >
+            <option value="WooCommerce">WooCommerce</option>
+            <option value="MedusaJS">MedusaJS (Soon)</option>
+          </select>
           <button onClick={createStore} disabled={loading}>
             {loading ? '...' : 'Create Store'}
           </button>

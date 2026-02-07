@@ -45,10 +45,8 @@ app.post('/api/stores', async (req, res) => {
 
     if (!name) return res.status(400).json({ error: 'Name is required' });
 
-    if (type.toLowerCase() === 'medusajs') {
-        return res.status(501).json({ error: 'MedusaJS not implemented yet.' });
-    }
-
+    const isProd = process.env.NODE_ENV === 'production';
+    const valuesFile = isProd ? 'values-prod.yaml' : 'values-local.yaml';
     const nsName = `store-${name.toLowerCase().replace(/[^a-z0-9]/g, '-')}`;
 
     try {
@@ -71,7 +69,7 @@ app.post('/api/stores', async (req, res) => {
         });
 
         const chart = path.join(__dirname, '../charts/store-woocommerce');
-        const cmd = `helm upgrade --install ${nsName} "${chart}" -n ${nsName} --set ingress.host=${nsName}.localtest.me`;
+        const cmd = `helm upgrade --install ${nsName} "${chart}" -n ${nsName} -f "${path.join(chart, valuesFile)}" --set ingress.host=${nsName}.localtest.me`;
 
         exec(cmd, (error, stdout) => {
             if (error) {

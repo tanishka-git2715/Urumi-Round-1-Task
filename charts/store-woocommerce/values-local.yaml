@@ -1,0 +1,32 @@
+# Local Values (Kind/Desktop)
+replicaCount: 1
+
+image:
+  repository: wordpress
+  tag: latest
+  pullPolicy: IfNotPresent
+
+db:
+  image: mariadb:10.6
+  password: urumipassword
+  user: urumi
+  name: woocommerce
+
+ingress:
+  enabled: true
+  className: nginx
+  host: store.localtest.me
+  # Local Ingress usually doesn't need TLS for this demo
+  tls: []
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 100m
+    memory: 256Mi
+
+persistence:
+  # Using the default 'standard' class in Kind
+  size: 1Gi

@@ -1,0 +1,39 @@
+# Production Values Example
+replicaCount: 2
+
+image:
+  repository: wordpress
+  tag: latest
+  pullPolicy: IfNotPresent
+
+db:
+  image: mariadb:10.6
+  # In production, use a secret-injector or pass via --set
+  password: change-me-now
+  user: urumipro
+  name: store_db
+
+ingress:
+  enabled: true
+  className: nginx
+  host: store.yourdomain.com
+  annotations:
+    cert-manager.io/cluster-issuer: "letsencrypt-prod"
+    kubernetes.io/ingress.class: nginx
+  tls:
+    - secretName: store-tls
+      hosts:
+        - store.yourdomain.com
+
+resources:
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+  requests:
+    cpu: 200m
+    memory: 512Mi
+
+persistence:
+  # Use a cloud-native storage class (e.g., do-block-storage, ebs-sc)
+  storageClass: "ebs-sc"
+  size: 10Gi
