@@ -1,4 +1,4 @@
-# Urumi Store Orchestrator (Round 1)
+# My stores
 
 A Kubernetes-native platform to provision ecommerce stores (WooCommerce) on-demand.
 
